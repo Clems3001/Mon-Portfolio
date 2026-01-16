@@ -1,0 +1,209 @@
+/* ============================================================
+   PORTFOLIO CYBER SÉCURITÉ - CLÉMENT PERROTEAU
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #020617;      /* Noir profond */
+    --card-bg: #0f172a;       /* Bleu nuit */
+    --primary: #10b981;       /* Vert Émeraude Cyber */
+    --primary-glow: rgba(16, 185, 129, 0.3);
+    --text-color: #e2e8f0;
+    --text-dim: #64748b;
+    --font-mono: 'Fira Code', monospace;
+}
+
+/* RESET ET BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-mono);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* FOND DE PARTICULES */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(2, 6, 23, 0.95);
+    border-bottom: 1px solid var(--primary-glow);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    color: var(--text-color); 
+}
+
+.logo span { 
+    color: var(--primary); 
+    text-shadow: 0 0 10px var(--primary); 
+}
+
+nav ul { display: flex; list-style: none; }
+nav ul li { margin-left: 30px; }
+nav ul li a { 
+    color: var(--text-color); 
+    text-decoration: none; 
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+nav ul li a:hover { 
+    color: var(--primary); 
+    text-shadow: 0 0 8px var(--primary); 
+}
+
+/* HEADER & HERO */
+header {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 { font-size: 3.5rem; margin-bottom: 10px; }
+.subtitle { 
+    color: var(--primary); 
+    font-size: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 5px 15px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+/* EFFET GLITCH AGRESSIF */
+.glitch {
+    position: relative;
+    display: inline-block;
+    color: var(--primary);
+    font-weight: bold;
+    animation: shake 0.5s infinite;
+}
+
+.glitch::before, .glitch::after {
+    content: "PERROTEAU";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent;
+}
+
+.glitch::before {
+    left: 4px;
+    text-shadow: -3px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-vitesse 0.2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -4px;
+    text-shadow: -3px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-vitesse-2 0.3s infinite linear alternate-reverse;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-1px, -1px); }
+    30% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, 1px); }
+}
+
+@keyframes glitch-vitesse {
+    0% { clip: rect(10px, 9999px, 20px, 0); transform: skew(0.5deg); }
+    50% { clip: rect(30px, 9999px, 50px, 0); transform: skew(-1.5deg); }
+    100% { clip: rect(80px, 9999px, 90px, 0); transform: skew(1deg); }
+}
+
+@keyframes glitch-vitesse-2 {
+    0% { clip: rect(85px, 9999px, 100px, 0); transform: translateX(2px); }
+    50% { clip: rect(5px, 9999px, 15px, 0); transform: translateX(-3px); }
+    100% { clip: rect(45px, 9999px, 55px, 0); transform: translateX(1px); }
+}
+
+.cursor { animation: blink 1s infinite; color: var(--primary); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* BOUTONS */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: 0.3s;
+    font-size: 0.8rem;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+}
+.primary { background: var(--primary); color: #020617; }
+.secondary { color: var(--primary); margin-left: 15px; background: transparent; }
+.btn:hover { box-shadow: 0 0 20px var(--primary-glow); transform: translateY(-2px); }
+
+/* GRID & CARDS */
+section { padding: 100px 10%; }
+.section-title { text-align: center; margin-bottom: 50px; font-size: 2rem; color: var(--primary); }
+
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.card:hover { 
+    border-color: var(--primary); 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+
+/* SCAN LINE EFFECT */
+.card::after {
+    content: "";
+    position: absolute;
+    top: -100%; left: 0;
+    width: 100%; height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    animation: scan 4s linear infinite;
+    opacity: 0.2;
+}
+@keyframes scan { 0% { top: -10% } 100% { top: 110% } }

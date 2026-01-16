@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Technologique - Clément Perroteau</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <nav>
+        <div class="logo">CP<span>.</span></div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="projets.html">Projet</a></li>
+            <li><a href="veille.html">Veille</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="veille" class="reveal" style="padding-top: 150px;">
+        <h2 class="section-title">VEILLE TECHNOLOGIQUE 💻</h2>
+        
+        <div class="grid" style="display: flex; justify-content: center;">
+            <div class="card" style="max-width: 800px; text-align: left;">
+                <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                <h3>Sujet : L'Informatique Quantique</h3>
+                <p><strong>Problématique :</strong> Comment l'ordinateur quantique va-t-il révolutionner ou briser la cybersécurité actuelle ?</p>
+                
+                <hr style="border: 0.5px solid rgba(16, 185, 129, 0.2); margin: 20px 0;">
+                
+                <h4>Outils de veille</h4>
+                <p>Utilisation de <strong>Feedly</strong> pour agréger les flux RSS de l'ANSSI et du Monde Informatique.</p>
+                <div style="margin-top: 15px;">
+                    <span class="tag">Post-Quantum</span>
+                    <span class="tag">Cryptographie</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#10b981" },
+                "shape": { "type": "polygon", "polygon": { "nb_sides": 6 } },
+                "opacity": { "value": 0.3 },
+                "size": { "value": 2 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#10b981", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true }
+            },
+            "interactivity": { "events": { "onhover": { "enable": true, "mode": "bubble" } }, "modes": { "bubble": { "size": 4, "distance": 200 } } }
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>

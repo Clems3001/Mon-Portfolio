@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Clément Perroteau</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <nav>
+        <div class="logo">CP<span>.</span></div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="projets.html">Projet</a></li>
+            <li><a href="veille.html">Veille</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="profil" class="reveal" style="padding-top: 150px;">
+        <h2 class="section-title">À PROPOS DE MOI 💭</h2>
+        
+        <div class="grid" style="display: flex; justify-content: center;">
+            <div class="card" style="max-width: 800px; text-align: left;">
+                <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Parcours SISR</h3>
+                <p>Actuellement en 2ème année de BTS SIO à l'UTEC, j'effectue mon alternance au sein de l'<strong>UGAP</strong>. Fort de 2 ans d'expérience en tant que Technicien Réseau, je me passionne pour les infrastructures et la sécurité des systèmes.</p>
+                
+                <div style="margin: 20px 0;">
+                    <span class="badge">20 ans</span>
+                    <span class="badge">Permis B</span>
+                </div>
+
+                <div class="info-grid" style="margin-top: 20px; border-top: 1px solid rgba(16, 185, 129, 0.2); padding-top: 20px;">
+                    <p><i class="fas fa-envelope"></i> clementperroteau@icloud.com</p>
+                    <p><i class="fas fa-phone"></i> 06 45 05 12 84</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mortcerf, 77</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#10b981" },
+                "shape": { "type": "polygon", "polygon": { "nb_sides": 6 } },
+                "opacity": { "value": 0.3 },
+                "size": { "value": 2 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#10b981", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true }
+            },
+            "interactivity": { "events": { "onhover": { "enable": true, "mode": "bubble" } }, "modes": { "bubble": { "size": 4, "distance": 200 } } }
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>

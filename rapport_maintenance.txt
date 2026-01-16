@@ -1,0 +1,19 @@
+======================================================================
+RAPPORT DE MAINTENANCE PRÉVENTIVE - UGAP
+TECHNICIEN : Clément Perroteau
+======================================================================
+
+OBJET : Campagne de mise à jour mensuelle - Janvier 2026
+
+1. INVENTAIRE DES ACTIONS :
+   - Vérification de l'état des sauvegardes serveurs : OK
+   - Déploiement du correctif de sécurité Windows (KB503...) : 95% du parc traité.
+   - Renouvellement de 15 licences Office 365 arrivant à expiration.
+
+2. INCIDENTS RÉSOLUS :
+   - Remplacement d'un disque dur défectueux sur le serveur de stockage vidéo.
+   - Réinitialisation de 3 mots de passe utilisateurs via l'Active Directory.
+
+3. RECOMMANDATIONS :
+   - Prévoir le remplacement des postes sous Windows 10 d'ici la fin de l'année.
+======================================================================

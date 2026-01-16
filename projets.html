@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Projets - Clément Perroteau</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <nav>
+        <div class="logo">CP<span>.</span></div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="projets.html">Projet</a></li>
+            <li><a href="veille.html">Veille</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="projets" class="reveal" style="padding-top: 150px;">
+        <h2 class="section-title">SITUATIONS PROFESSIONNELLES 💼</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Situation Pro n°1</h3>
+                <p>Optimisation et sécurisation du réseau local à l'UGAP.</p>
+                <button class="btn primary" style="margin-top:15px; cursor:pointer;" onclick="openModal('modal1')">Voir les détails</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Situation Pro n°2</h3>
+                <p>Maintenance préventive et mise à jour des systèmes.</p>
+                <button class="btn primary" style="margin-top:15px; cursor:pointer;" onclick="openModal('modal2')">Voir les détails</button>
+            </div>
+        </div>
+
+        <div id="modal-container" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div id="modal-body">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Designed by Clément Perroteau</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 1. Contenu des projets
+        const projectData = {
+            modal1: {
+                title: "Résolution Incident Réseau - UGAP",
+                content: `
+                    <p><strong>Travaux réalisés :</strong> Diagnostic de panne switch, création de VLANs et sécurisation des ports.</p>
+                    <br>
+                    <a href="config_switch.txt" target="_blank" class="btn primary">Ouvrir le script de config</a>
+                `
+            },
+            modal2: {
+                title: "Maintenance Systèmes - UGAP",
+                content: `
+                    <p><strong>Travaux réalisés :</strong> Déploiement de correctifs WSUS et gestion des licences serveurs.</p>
+                    <br>
+                    <a href="rapport_maintenance.txt" target="_blank" class="btn primary">Ouvrir le rapport</a>
+                `
+            }
+        };
+
+        // 2. Fonctions de la Modale
+        function openModal(id) {
+            const modal = document.getElementById('modal-container');
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `<h3 style="color:#38bdf8; margin-bottom:15px;">${projectData[id].title}</h3>${projectData[id].content}`;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal-container')) { closeModal(); }
+        }
+
+        // 3. Particules
+       particlesJS("particles-js", {
+    "particles": {
+        "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#10b981" }, // Vert cyber
+        "shape": { "type": "polygon", "polygon": { "nb_sides": 6 } }, // Formes hexagonales
+        "opacity": { "value": 0.3 },
+        "size": { "value": 2 },
+        "line_linked": {
+            "enable": true,
+            "distance": 150,
+            "color": "#10b981",
+            "opacity": 0.2,
+            "width": 1
+        },
+        "move": { "enable": true, "speed": 1, "direction": "none", "random": true }
+    },
+    "interactivity": {
+        "events": { "onhover": { "enable": true, "mode": "bubble" } },
+        "modes": { "bubble": { "size": 4, "distance": 200 } }
+    }
+});
+        // 4. Animation Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

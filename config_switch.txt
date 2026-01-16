@@ -1,0 +1,60 @@
+======================================================================
+PROJET : OPTIMISATION ET SÉCURISATION DU RÉSEAU LOCAL (VLAN) - UGAP
+TECHNICIEN : Clément Perroteau
+DATE : Janvier 2026
+OUTIL DE RÉDACTION : Visual Studio Code
+======================================================================
+
+[CONTEXTE] : 
+Modification de la configuration d'un commutateur de distribution pour 
+isoler le flux "Vidéosurveillance" du flux "Données Utilisateurs".
+
+----------------------------------------------------------------------
+1. CRÉATION ET NOMMAGE DES VLANS
+----------------------------------------------------------------------
+Switch# configure terminal
+Switch(config)# vlan 10
+Switch(config-vlan)# name DATA_SERVICES
+Switch(config-vlan)# exit
+Switch(config)# vlan 20
+Switch(config-vlan)# name CAMERA_IP
+Switch(config-vlan)# exit
+
+----------------------------------------------------------------------
+2. CONFIGURATION DES INTERFACES (ACCÈS)
+----------------------------------------------------------------------
+! Configuration des ports pour les postes de travail (VLAN 10)
+Switch(config)# interface range fastEthernet 0/1 - 10
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 10
+Switch(config-if-range)# spanning-tree portfast
+Switch(config-if-range)# exit
+
+! Configuration du port pour l'enregistreur caméra (VLAN 20)
+Switch(config)# interface fastEthernet 0/24
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 20
+Switch(config-if)# description LIEN_NVR_SURVEILLANCE
+Switch(config-if)# exit
+
+----------------------------------------------------------------------
+3. SÉCURISATION DES PORTS (PORT-SECURITY)
+----------------------------------------------------------------------
+! Limitation à une seule adresse MAC par port pour éviter les hubs sauvages
+Switch(config)# interface range fastEthernet 0/1 - 10
+Switch(config-if-range)# switchport port-security
+Switch(config-if-range)# switchport port-security maximum 1
+Switch(config-if-range)# switchport port-security violation shutdown
+Switch(config-if-range)# exit
+
+----------------------------------------------------------------------
+4. VÉRIFICATION ET SAUVEGARDE
+----------------------------------------------------------------------
+Switch# show vlan brief
+Switch# show interfaces status
+Switch# copy running-config startup-config
+
+======================================================================
+RÉSULTAT : Les flux caméras sont isolés sur le VLAN 20. 
+La sécurité des accès physiques est renforcée sur le parc utilisateur.
+======================================================================
